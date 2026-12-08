@@ -1,0 +1,479 @@
+/* =========================================================
+   Alice Wang · 个人作品展示
+   纯 CSS，没有框架。改颜色只需改下面 :root 里的变量。
+   ========================================================= */
+
+:root {
+  --bg: #f7f5f1;          /* 页面背景：暖白 */
+  --surface: #ffffff;     /* 卡片背景 */
+  --ink: #1f2328;         /* 正文文字 */
+  --muted: #6b7280;       /* 次要文字 */
+  --line: #e6e1d8;        /* 分隔线 */
+  --accent: #8a5a3b;      /* 主色：暖棕 */
+  --accent-soft: #f0e6dc; /* 主色浅底 */
+  --placeholder: #9a6b1f; /* 占位文字颜色 */
+  --placeholder-bg: #fbf3df;
+
+  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", "Segoe UI", Helvetica, Arial, sans-serif;
+
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(31, 35, 40, 0.04), 0 8px 24px rgba(31, 35, 40, 0.06);
+  --max-width: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+.container {
+  width: min(100% - 40px, var(--max-width));
+  margin-inline: auto;
+}
+
+/* ---------- 顶部导航 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(247, 245, 241, 0.9);
+  backdrop-filter: saturate(160%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.tab:hover { color: var(--ink); background: rgba(0, 0, 0, 0.04); }
+.tab[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- 页面切换 ---------- */
+.page { padding: 56px 0 72px; }
+.page[hidden] { display: none; }
+
+/* ---------- 首页 ---------- */
+.hero {
+  padding: 40px 0 48px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero-title {
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+.accent { color: var(--accent); }
+
+.hero-text {
+  max-width: 640px;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* 占位文字统一样式：一眼能看出哪里要替换 */
+.placeholder-text {
+  color: var(--placeholder);
+}
+.card .placeholder-text,
+li.placeholder-text {
+  background: var(--placeholder-bg);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+/* ---------- 卡片 ---------- */
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.card p { margin: 0; }
+
+.card-title {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li + li { margin-top: 6px; }
+
+.section-title {
+  margin: 56px 0 20px;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+
+/* 首页三个领域入口 */
+.domain-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.domain-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+.domain-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.domain-name {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.domain-desc { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- 栏目页头 ---------- */
+.page-header {
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.page-header h1 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+}
+.page-lead { margin: 0; color: var(--muted); max-width: 640px; }
+
+/* ---------- 项目卡（文学 / 科学） ---------- */
+.project {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+
+.project-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.project-cover { margin: 0; }
+.project-cover img {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.project-cover figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.project-type {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.project-title {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.3;
+}
+.project-subtitle { margin: 0 0 20px; color: var(--muted); }
+
+.intro-block { margin-top: 20px; }
+.intro-block p { margin: 0; }
+
+.intro-lang {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.credits { margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.credits ul { margin: 0; padding-left: 1.2em; }
+.credits li + li { margin-top: 4px; }
+
+.subsection-title {
+  margin: 40px 0 16px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+/* 漫画阅读顺序 */
+.comic-pages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.comic-pages img {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  aspect-ratio: 1200 / 1696;
+  object-fit: cover;
+}
+.page-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+.page-label b {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--ink);
+  font-size: 0.75rem;
+}
+.page-label.mine { color: var(--accent); font-weight: 600; }
+.page-label.mine b { background: var(--accent); color: #fff; }
+
+/* 能力列表 */
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  counter-reset: skill;
+}
+.skill-list li {
+  counter-increment: skill;
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.skill-list li::before {
+  content: "0" counter(skill);
+  font-family: var(--serif);
+  color: var(--accent);
+  font-weight: 700;
+}
+.skill-list strong { font-size: 1.05rem; }
+.skill-list span { color: #4b4f55; font-size: 0.95rem; }
+
+/* 待补充区块 */
+.add-more {
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px dashed #d9c48e;
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--placeholder);
+  background: var(--placeholder-bg);
+}
+
+/* 科学候选标签 */
+.candidate-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--placeholder-bg);
+  color: var(--placeholder);
+}
+
+/* ---------- 艺术画廊 ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;   /* 保持 01 → 10 的顺序，从左到右、从上到下 */
+}
+
+.gallery-item {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+.gallery-item:hover { box-shadow: var(--shadow); }
+
+.gallery-item figcaption {
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+.num {
+  font-family: var(--serif);
+  color: var(--accent);
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+/* 可点击放大的图片按钮 */
+.zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.zoom img { transition: transform 0.3s; }
+.zoom:hover img { transform: scale(1.015); }
+.zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 灯箱 ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 15, 15, 0.9);
+  display: grid;
+  place-items: center;
+  padding: 48px 20px 20px;
+}
+.lightbox[hidden] { display: none; }
+.lightbox figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.lightbox img {
+  max-height: calc(100vh - 110px);
+  max-width: 100%;
+  width: auto;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.lightbox figcaption { color: #eee; font-size: 0.95rem; }
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.site-footer .dot { margin: 0 8px; }
+
+/* ---------- 手机适配 ---------- */
+@media (max-width: 860px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .project-layout { grid-template-columns: 1fr; }
+  .project-cover { max-width: 320px; margin-inline: auto; }
+  .comic-pages { grid-template-columns: repeat(2, 1fr); }
+  .skill-list { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 0; }
+  .tabs { width: 100%; }
+  .tab { padding: 6px 14px; }
+  .page { padding: 32px 0 48px; }
+  .hero { padding-top: 16px; }
+  .project { padding: 20px; }
+}
